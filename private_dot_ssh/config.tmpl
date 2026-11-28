@@ -9,6 +9,22 @@ Host github.com
 	IdentityFile ~/.ssh/github.pub
 	IdentitiesOnly yes
 
+# WCC machines: connection details live in 1Password Server items
+# (WCC Infrastructure → <host>), fields URL / username / port.
+# Map: Host alias → public key file in ~/.ssh (key grouped by trust level).
+{{- $hosts := dict "vps1" "wcc-vps" "vps2" "wcc-vps" "macmini" "mac-mini" }}
+{{- range $h := keys $hosts | sortAlpha }}
+{{- $ref := printf "op://WCC Infrastructure/%s" $h }}
+
+Host {{ $h }}
+	HostName {{ onepasswordRead (printf "%s/URL" $ref) "westcoastcode.1password.ca" | trim }}
+	User {{ onepasswordRead (printf "%s/username" $ref) "westcoastcode.1password.ca" | trim }}
+	Port {{ onepasswordRead (printf "%s/port" $ref) "westcoastcode.1password.ca" | trim }}
+	IdentityFile ~/.ssh/{{ get $hosts $h }}.pub
+	IdentitiesOnly yes
+	ForwardAgent no
+{{- end }}
+
 Host *
 {{- if eq .chezmoi.os "darwin" }}
 	IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
