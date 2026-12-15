@@ -5,7 +5,7 @@
 # Personal identity: GitHub auth + commit signing
 [[ssh-keys]]
 vault = "Private"
-account = "Our Family"
+account = "The Bendixsen's"
 
 # WCC-owned machines: VPSes, Mac Mini
 [[ssh-keys]]
