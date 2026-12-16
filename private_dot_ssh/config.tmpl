@@ -12,7 +12,7 @@ Host github.com
 # WCC machines: connection details live in 1Password Server items
 # (WCC Infrastructure → <host>), fields URL / username / port.
 # Map: Host alias → public key file in ~/.ssh (key grouped by trust level).
-{{- $hosts := dict "vps1" "wcc-vps" "vps2" "wcc-vps" "macmini" "mac-mini" }}
+{{- $hosts := dict "vps1" "wcc-vps" "vps2" "wcc-vps" "vps3" "wcc-vps" "macmini" "mac-mini" }}
 {{- range $h := keys $hosts | sortAlpha }}
 {{- $ref := printf "op://WCC Infrastructure/%s" $h }}
 
